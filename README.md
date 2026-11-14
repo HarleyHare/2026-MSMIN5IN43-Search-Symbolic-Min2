@@ -11,14 +11,21 @@ les confronter à des regex de production pour trouver des bugs de validation.
 
 ## Installation
 
-    conda create -n z3proj python=3.11 -y
-    conda activate z3proj
-    pip install -r requirements.txt
+Avec uv (environnement créé par PyCharm) :
+
+    uv pip install -r requirements.txt
+
+Ou avec pip :
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    python -m pip install -r requirements.txt
 
 ## Utilisation
 
-    pytest              # tests unitaires
-    python main.py      # génération, confrontation, rapport
+    pytest -v --timeout=180   # tests unitaires (environ 1 minute)
+    python main.py            # génération, confrontation, rapport
+    python diagnostic.py      # vérifie une entrée règle par règle
 
 Les résultats sont écrits dans `resultats/divergences.csv` et
 `resultats/resume.md`. La démonstration est dans `notebooks/demo.ipynb`.
@@ -30,8 +37,16 @@ Les résultats sont écrits dans `resultats/divergences.csv` et
 - `src/cibles.py` : regex et parseurs testés
 - `src/harness.py` : comparaison avec Z3 comme référence
 - `src/rapport.py`, `src/mesures.py` : export et temps de résolution
+- `diagnostic.py` : outil de débogage des spécifications
 - `tests/` : tests pytest
 - `rapport/` : rapport final
+
+## Remarque
+
+La spécification IPv4 est écrite uniquement avec des expressions régulières.
+Une première version utilisait des variables auxiliaires et `StrToInt` :
+Z3 tournait alors sans fin (plus de 13 minutes) lors de la génération des
+quasi-valides. Ce point est discuté dans la partie « Limites » du rapport.
 
 ## Références
 

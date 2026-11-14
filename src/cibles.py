@@ -36,7 +36,7 @@ CIBLES = {
     },
 
     'email': {
-        'classique_w': depuis_regex(r'^[\w.+-]+@[\z-]+\.[\w.-]+$'),
+        'classique_w': depuis_regex(r'^[\w.+-]+@[\w-]+\.[\w.-]+$'),
         'non_espaces': depuis_regex(r'^\S+@\S+\.\S+$'),
         'owasp': depuis_regex(
             r'^[a-zA-Z0-9_+&*-]+(?:\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,7}$'

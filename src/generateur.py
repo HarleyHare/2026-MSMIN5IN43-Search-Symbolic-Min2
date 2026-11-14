@@ -48,4 +48,4 @@ def generer_entrees(module, n_valides = 30, n_par_regle = 10, n_a_muter = 10):
     valides = generer_valides(module, n_valides)
     quasi = generer_quasi_valides(module, n_par_regle)
     mutants = [m for v in valides[:n_a_muter] for m in muter(v)]
-    return list(dict.formkeys(valides + quasi + mutants))
+    return list(dict.fromkeys(valides + quasi + mutants))
