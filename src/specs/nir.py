@@ -1,7 +1,8 @@
 """NIR (nu,éro de sécurité sociale), 15 chiffresn version simplifiée
 Simplifications: pas de Corse (2A/2B), mois limités à 01-12"""
-from jedi.third_party.typeshed.stubs.ldap3.ldap3.protocol.rfc4511 import Substring
-from z3 import *
+
+from z3 import (String, StringVal, Re, Range, Union, Concat, InRe, SubString,
+                StrToInt, And, Solver, sat)
 
 NOM =  'nir'
 
@@ -16,7 +17,7 @@ def contraintes(s):
         'format': InRe(s, Concat(Union(Re('1'), Re('2')), chiffres(14))),
         'mois_valide': InRe(SubString(s, 3, 2), mois),
         'ordre_non_nul': SubString(s, 10, 3) != StringVal('000'),
-        'cle': StrToInt(SubString(s, 13, 2)) == 97 - StrToInt(Substring(s, 0, 13)) % 97,
+        'cle': StrToInt(SubString(s, 13, 2)) == 97 - StrToInt(SubString(s, 0, 13)) % 97,
     }
 
 def spec(s):
@@ -24,7 +25,7 @@ def spec(s):
 
 
 def est_valide(chaine):
-    s = String(s)
+    s = String('s')
     solveur = Solver()
     solveur.add(s == StringVal(chaine), spec(s))
     return solveur.check() == sat

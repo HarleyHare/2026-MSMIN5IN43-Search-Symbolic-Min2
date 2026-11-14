@@ -23,6 +23,6 @@ def test_valides_sont_valides(module):
 def test_quasi_valides_sont_invalides(module):
     quasi = generer_quasi_valides(module, n_par_regle=2)
     assert quasi
-    assert all(module.est_valide(q) for q in quasi)
+    assert not any(module.est_valide(q) for q in quasi)
 
 
