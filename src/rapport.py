@@ -15,7 +15,7 @@ def ecrire_csv(divergences, chemin = 'resultats/divergences.csv'):
             w.writerow({**d, 'entree': repr(d['entree'])})
 
 
-def ecrire_reume(divergences, stats, chemin='resultats/resume.md'):
+def ecrire_resume(divergences, stats, chemin='resultats/resume.md'):
     Path(chemin).parent.mkdir(parents=True, exist_ok=True)
     compte = Counter((d['format'], d['cible'], d['type']) for d in divergences)
     lignes = ['# Résumé des divergences', '',
