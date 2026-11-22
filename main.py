@@ -31,6 +31,12 @@ def main():
             for nom, (n, t) in comparer_solveurs(module).items():
                 print(f'{module.NOM:8} {nom:22} {n:3} modèles en {t:6.2f} s')
 
+    ecrire_csv(toutes)
+    ecrire_resume(toutes, stats)
+    print('\nComparaison des solveurs :')
+    for module in SPECS:
+        for nom, (n, t) in comparer_solveurs(module).items():
+            print(f'  {module.NOM:8} {nom:22} {n:3} modèles en {t:6.2f} s')
 
 
 if __name__ == '__main__':

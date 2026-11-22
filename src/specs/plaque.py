@@ -3,7 +3,7 @@
 from z3 import (String, StringVal, Re, Range, Union, Concat, InRe, PrefixOf, SuffixOf, SubString, Not,And, Solver, sat)
 
 NOM = 'plaque'
-LETTRES = 'ABCDEFGHJKLMNPQRSTVWYZ' # I, O et U sont interdites
+LETTRES = 'ABCDEFGHJKLMNPQRSTVWXYZ' # I, O et U sont interdites
 
 def contraintes(s):
     L = Union([Re(c) for c in LETTRES])
