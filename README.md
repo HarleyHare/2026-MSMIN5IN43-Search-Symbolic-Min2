@@ -23,7 +23,7 @@ Ou avec pip :
 
 ## Utilisation
 
-    pytest -v --timeout=180   # tests unitaires (environ 1 minute)
+    python -m pytest -v --timeout=300   # tests unitaires (1 à 2 minutes)
     python main.py            # génération, confrontation, rapport
     python diagnostic.py      # vérifie une entrée règle par règle
 
