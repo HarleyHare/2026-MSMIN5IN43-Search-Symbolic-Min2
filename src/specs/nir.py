@@ -5,7 +5,7 @@ from z3 import (String, StringVal, Re, Range, Union, Concat, InRe, SubString,
                 StrToInt, And, Solver, sat)
 
 NOM =  'nir'
-
+TIMEOUT_GENERATION = 20000   # Z3 ralentit si d'autres specs ont été résolues avant
 
 def chiffres(n):
     return Concat(*[Range('0', '9') for _ in range(n)]) if n > 1 else Range('0', '9')

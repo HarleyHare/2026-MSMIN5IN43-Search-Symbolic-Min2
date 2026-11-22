@@ -21,7 +21,7 @@ CIBLES = {
         'naive_sans_ancrage': depuis_regex(r'[A-Z]{2}-\d{3}-[A-Z]{2}'),
         'ancree_dollar': depuis_regex(r'^[A-Z]{2}-[0-9]{3}-[A-Z]{2}$'),
         'presque_stricte': depuis_regex(
-            r'(?!SS|WW)[A-HJ-NP-TV-Z]{2} - (?!000)\d{3}-(?!SS)[A-HJ-NP-TV-Z]{2}', 'fullmatch'),
+    r'(?!SS|WW)[A-HJ-NP-TV-Z]{2}-(?!000)\d{3}-(?!SS)[A-HJ-NP-TV-Z]{2}', 'fullmatch'),
     },
     'ipv4': {
         'naive': depuis_regex(r'^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$'),
