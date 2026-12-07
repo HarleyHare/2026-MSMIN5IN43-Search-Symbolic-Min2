@@ -83,6 +83,16 @@ testées ont des bugs ; seul le parseur `ipaddress` est sans divergence.
 Pièges récurrents : `$` accepte un `\n` final, `\d` accepte les chiffres
 Unicode, `re.match` sans ancrage, bornes numériques et clé NIR non vérifiées.
 
+## Comparaison avec une approche simple
+
+`python baseline.py` (environ 5 s) génère 150 entrées par format sans solveur,
+en aléatoire pur ou structuré, et les juge comme main.py (voir
+`resultats/baseline.md`). L'aléatoire pur ne trouve presque rien. L'aléatoire
+structuré trouve beaucoup de divergences très vite, mais ne produit aucune
+IPv4 ni aucun NIR valide : il ne peut pas révéler une regex trop stricte.
+Z3 est plus lent, mais garantit des entrées valides et des entrées qui violent
+une règle précise.
+
 ## Limites
 
 - StrToInt mêlé aux équations de chaînes : la première spec IPv4 bloquait Z3
