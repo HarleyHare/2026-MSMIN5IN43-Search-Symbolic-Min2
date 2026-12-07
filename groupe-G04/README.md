@@ -23,9 +23,16 @@ Ou avec pip :
 
 ## Utilisation
 
-    python -m pytest -v --timeout=300   # tests unitaires (1 à 2 minutes)
-    python main.py            # génération, confrontation, rapport
-    python diagnostic.py      # vérifie une entrée règle par règle
+Depuis la racine du dépôt, se placer d'abord dans le dossier du projet
+(à faire aussi avant l'installation) :
+
+    cd groupe-G04
+
+Puis :
+
+    python -m pytest -v --timeout=300   # tests unitaires (1 à 3 minutes)
+    python main.py                      # génération, confrontation, rapport (environ 6 minutes)
+    python diagnostic.py                # vérifie une entrée règle par règle (quelques secondes)
 
 Les résultats sont écrits dans `resultats/divergences.csv` et
 `resultats/resume.md`. La démonstration est dans `notebooks/demo.ipynb`.
@@ -88,5 +95,9 @@ Unicode, `re.match` sans ancrage, bornes numériques et clé NIR non vérifiées
 
 ## Répartition du travail
 
-Projet individuel : spécifications, générateur, harness, tests, rapport et
-slides réalisés par <ton nom>.
+Projet individuel (@HarleyHare) : spécifications, générateur, harness,
+tests, analyse des résultats, rapport et slides.
+
+Un assistant de code (Claude, Anthropic) a été utilisé : première version du
+code, aide au débogage, et aide à la rédaction du rapport et des slides.
+J'ai retapé, exécuté et débogué le code, et analysé les résultats.
