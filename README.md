@@ -53,3 +53,40 @@ quasi-valides. Ce point est discuté dans la partie « Limites » du rapport.
 - Czerwinski et al., Strings in SMT, 2021
 - Documentation Z3 (théorie des chaînes)
 - CoursIA : notebooks Z3-03 et Z3-04
+
+## Vérificateur
+
+Z3 sert d'oracle : `est_valide(chaine)` vérifie qu'une chaîne respecte toutes
+les contraintes de la spécification. Les tests vérifient que chaque entrée
+générée a bien le statut attendu (valides acceptées, quasi-valides refusées),
+et `diagnostic.py` vérifie une chaîne règle par règle.
+
+## Résultats
+
+533 entrées générées, 412 divergences sur 11 validateurs. Toutes les regex
+testées ont des bugs ; seul le parseur `ipaddress` est sans divergence.
+
+| Format | Entrées | Génération (s) | Divergences |
+|---|---|---|---|
+| plaque | 150 | 3,3 | 140 |
+| ipv4 | 127 | 15,7 | 78 |
+| email | 126 | 181,0 | 124 |
+| nir | 130 | 125,2 | 70 |
+
+Pièges récurrents : `$` accepte un `\n` final, `\d` accepte les chiffres
+Unicode, `re.match` sans ancrage, bornes numériques et clé NIR non vérifiées.
+
+## Limites
+
+- StrToInt mêlé aux équations de chaînes : la première spec IPv4 bloquait Z3
+  plus de 13 minutes ; réécrite en regex pure, elle passe en quelques secondes.
+- Temps instables et dépendants de l'ordre des calculs (délais portés à 20 s
+  pour le NIR et 30 s pour l'email).
+- Le test ne vaut que ce que vaut la spécification : une divergence avec OWASP
+  a révélé une erreur dans la spec email.
+- Z3 produit des solutions peu variées.
+
+## Répartition du travail
+
+Projet individuel : spécifications, générateur, harness, tests, rapport et
+slides réalisés par <ton nom>.
